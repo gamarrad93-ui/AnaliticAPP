@@ -33,7 +33,6 @@ describe('Potenciometría: tabla y punto de equivalencia', () => {
     expect(Math.abs(p.Gd2! - 25)).toBeLessThanOrEqual(0.05);
     expect(Math.abs(p.Gmax1 - 25)).toBeLessThanOrEqual(0.2);
     expect(Math.abs(p.Gparabola! - 25)).toBeLessThanOrEqual(0.1);
-    expect(Math.abs(p.graphical!.G - 25)).toBeLessThanOrEqual(0.2);
     expect(p.yAtPE).toBeGreaterThan(8);
   });
   it('en mV (E baja cuando el pH sube) da el mismo PE', () => {

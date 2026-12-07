@@ -4,7 +4,7 @@
  */
 import { useMemo, useState } from 'react';
 import { CartesianGrid, ComposedChart, Line, ReferenceDot, ReferenceLine, ResponsiveContainer, Scatter, Tooltip, XAxis, YAxis } from 'recharts';
-import { cleanData, equivalencePoints, type EquivalenceEstimate } from '../../chem/potenciometria/tabla';
+import { cleanData, equivalencePoints } from '../../chem/potenciometria/tabla';
 import { calibratePhMeter } from '../../chem/potenciometria/calibracion';
 import { combinedUncertainty, P11_FORMULA, P11_MM, P11_UNCERTAINTIES } from '../../chem/potenciometria/incertidumbre';
 import { parseExpression, variablesOf } from '../../chem/stats/expression';
@@ -56,8 +56,8 @@ export default function PotentiometryTab() {
       ['G (mL)', yName, 'Ḡ (mL)', d1Lab, 'Ḡ̄ (mL)', d2Lab],
       ...res.rows.map((r) => [r.G, r.y, r.Gbar ?? '', r.d1 ?? '', r.Gbb ?? '', r.d2 ?? '']),
       [],
-      ['PE', 'Máx. 1ª derivada (mL)', 'Parábola (mL)', '2ª derivada (mL)', 'Método gráfico (mL)', `${yLab} en el PE`],
-      ...res.points.map((p, i) => [`PE${i + 1}`, p.Gmax1, p.Gparabola ?? '', p.Gd2 ?? '', p.graphical?.G ?? '', p.yAtPE]),
+      ['PE', 'Máx. 1ª derivada (mL)', 'Parábola (mL)', '2ª derivada (mL)', `${yLab} en el PE`],
+      ...res.points.map((p, i) => [`PE${i + 1}`, p.Gmax1, p.Gparabola ?? '', p.Gd2 ?? '', p.yAtPE]),
     ];
   };
   const exportXlsx = async () => {
@@ -76,15 +76,6 @@ export default function PotentiometryTab() {
   const d1 = res?.rows.filter((r) => r.d1 != null).map((r) => ({ x: r.Gbar!, y: r.d1! })) ?? [];
   const d2 = res?.rows.filter((r) => r.d2 != null).map((r) => ({ x: r.Gbb!, y: r.d2! })) ?? [];
   const peLines = (res?.points ?? []).map((p, i) => <ReferenceLine key={`pe${i}`} x={p.Gd2 ?? p.Gmax1} stroke="#dc2626" strokeDasharray="5 4" label={{ value: `PE${i + 1}`, position: 'top', fontSize: th.fontSize - 2, fill: th.axis }} />);
-  const tangents = (p: EquivalenceEstimate) => {
-    if (!p.graphical) return [];
-    const { slope, cBefore, cAfter, cMid } = p.graphical;
-    const span = Math.max(1.5, (Gmax - Gmin) * 0.12);
-    const x0 = p.graphical.G - span;
-    const x1 = p.graphical.G + span;
-    const seg = (c: number) => [{ x: x0, y: slope * x0 + c }, { x: x1, y: slope * x1 + c }];
-    return [seg(cBefore), seg(cAfter), seg(cMid)];
-  };
   const axis = { tick: { fontSize: th.fontSize - 1, fill: th.axis }, stroke: th.axis };
   const tooltip = <Tooltip formatter={(v: number) => fmtSig(v, 4)} labelFormatter={(v: number) => `G = ${fmtSig(v, 4)} mL`} contentStyle={{ background: th.bg, borderColor: th.grid, color: th.text, fontSize: th.fontSize }} />;
   const xAxis = (label: string) => (
@@ -176,10 +167,9 @@ export default function PotentiometryTab() {
             {res && res.points.map((p, i) => (
               <div key={i} className="space-y-1">
                 <div className="text-sm font-semibold">PE{i + 1}{res.points.length > 1 ? '' : ' (punto de equivalencia)'}</div>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   <Stat label="1) Máximo de la 1ª derivada" value={`${fmtFixed(p.Gmax1, 2)} mL`} sub={p.Gparabola != null ? `refinado con parábola: ${fmtFixed(p.Gparabola, 2)} mL` : `${d1Lab} máx = ${fmtSig(p.d1max, 3)}`} />
                   <Stat label="2) Cero de la 2ª derivada" value={p.Gd2 != null ? `${fmtFixed(p.Gd2, 2)} mL` : '—'} sub="interpolación lineal" />
-                  <Stat label="3) Método gráfico" value={p.graphical ? `${fmtFixed(p.graphical.G, 2)} mL` : '—'} sub="tangentes paralelas" />
                   <Stat label={`${yLab} en el PE`} value={fmtFixed(p.yAtPE, mode === 'pH' ? 2 : 1)} />
                 </div>
               </div>
@@ -193,7 +183,6 @@ export default function PotentiometryTab() {
                     ...(p.Gd2 != null && p.d2a && p.d2b
                       ? [{ title: `PE${i + 1} — cero de la 2ª derivada`, text: 'Entre los dos puntos donde la 2ª derivada cambia de signo:', tex: `G_{PE} = \\bar{\\bar G}_a + d2_a\\,\\frac{\\bar{\\bar G}_b - \\bar{\\bar G}_a}{d2_a - d2_b} = ${texNum(p.d2a.Gbb, 5)} + (${texNum(p.d2a.d2, 4)})\\,\\frac{${texNum(p.d2b.Gbb, 5)} - ${texNum(p.d2a.Gbb, 5)}}{${texNum(p.d2a.d2, 4)} - (${texNum(p.d2b.d2, 4)})} = ${texNum(p.Gd2, 5)}\\ \\mathrm{mL}` }]
                       : []),
-                    ...(p.graphical ? [{ title: `PE${i + 1} — método gráfico`, text: `Se trazan dos rectas paralelas (pendiente ${fmtSig(p.graphical.slope, 3)}) tangentes a las ramas antes y después del salto, y la recta equidistante entre ambas. Su intersección con la curva da G = ${fmtFixed(p.graphical.G, 3)} mL.` }] : []),
                   ]),
                 ]}
               />
@@ -212,13 +201,12 @@ export default function PotentiometryTab() {
                   {xAxis('G (mL)')}
                   <YAxis type="number" domain={['auto', 'auto']} tickFormatter={fmtTick} width={44} {...axis} />
                   {tooltip}
-                  {res.points.flatMap((p, i) => tangents(p).map((seg, j) => <Line key={`t${i}${j}`} data={seg} dataKey="y" stroke={j === 2 ? '#7c3aed' : th.axis} strokeDasharray={j === 2 ? undefined : '4 3'} strokeWidth={1.2} dot={false} isAnimationActive={false} />))}
                   <Line data={curve} dataKey="y" stroke={th.main} strokeWidth={th.strokeWidth} dot={{ r: 2 }} isAnimationActive={false} name={yLab} />
                   {peLines}
-                  {res.points.map((p, i) => <ReferenceDot key={`dot${i}`} x={p.graphical?.G ?? p.Gmax1} y={p.yAtPE} r={5} fill="#7c3aed" stroke="none" />)}
+                  {res.points.map((p, i) => <ReferenceDot key={`dot${i}`} x={p.Gd2 ?? p.Gmax1} y={p.yAtPE} r={5} fill="#dc2626" stroke="none" />)}
                 </ComposedChart>
               </ResponsiveContainer>
-              <p className="text-xs text-slate-600 dark:text-slate-400">Líneas grises punteadas: tangentes paralelas a las ramas. Violeta: recta media; el punto violeta es el PE por el método gráfico.</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400">Línea roja punteada y punto rojo: punto de equivalencia (cero de la 2ª derivada).</p>
             </ChartCard>
             <ChartCard title={`1ª derivada (${d1Lab} vs Ḡ)`} filename="derivada-1.png">
               <ResponsiveContainer width="100%" height={th.height * 0.75}>

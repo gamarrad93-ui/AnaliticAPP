@@ -15,7 +15,7 @@ Funciona en la computadora, en el proyector (botón **📽️ Modo proyector**) 
 | ⚡ **Redox** | Curvas E vs V exactas (Fe²⁺/Ce⁴⁺, Fe²⁺/MnO₄⁻, Fe²⁺/Cr₂O₇²⁻, I₃⁻/S₂O₃²⁻ o cuplas a elección), potencial de equivalencia, indicadores redox con error, electrodo de referencia. |
 | 🔗 **EDTA y precipitación** | Curvas pM con α(Y⁴⁻) y NH₃ auxiliar, log K′ vs pH (pH mínimo). Argentometría (pAg/pX, mezclas de haluros), Mohr, Volhard y Fajans. |
 | 🧂 **Solubilidad** | Ksp, ion común (exacto), efecto del pH, "¿precipita?" al mezclar dos soluciones. |
-| 🔌 **Potenciometría** | Tabla del informe (Ḡ, 1ª y 2ª derivada) desde datos pegados de G y pH o mV; punto de equivalencia por máximo de la 1ª derivada, cero de la 2ª y método gráfico (tangentes paralelas), con varios saltos; gráficos, CSV y XLSX. Calibración del pH-metro con pendiente de Nernst. Incertidumbre por propagación. |
+| 🔌 **Potenciometría** | Tabla del informe (Ḡ, 1ª y 2ª derivada) desde datos pegados de G y pH o mV; punto de equivalencia por máximo de la 1ª derivada y cero de la 2ª, con varios saltos; gráficos, CSV y XLSX. Calibración del pH-metro con pendiente de Nernst. Incertidumbre por propagación. |
 | ⚖️ **Gravimetría** | Masa molar con composición % (fórmulas con paréntesis, hidratos y cargas) y factor gravimétrico con a/b automáticos (o corregidos a mano), con tabla de factores clásicos. |
 | 🎯 **Estadística** | Media e IC, Q de Dixon, Grubbs, pruebas t (una muestra, dos muestras, apareada), prueba F, propagación de errores con cualquier fórmula, cifras significativas y tablas de valores críticos. |
 | ℹ️ **Acerca de** | Modelos, supuestos y bibliografía. |

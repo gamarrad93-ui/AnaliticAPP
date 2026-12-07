@@ -262,7 +262,6 @@ El sitio de CIAAW no se pudo descargar desde el entorno de trabajo, así que los
 | Cero de la 2ª derivada (interpolación lineal) | 25,00 ± 0,05 mL | 24,9993 mL |
 | Máximo de la 1ª derivada | dentro del paso (0,2 mL) | 24,90 mL |
 | Máximo refinado con parábola | — | 24,9993 mL |
-| Método gráfico (tangentes paralelas) | — | 24,9994 mL |
 | pH en el PE | > 8 | 8,72 |
 
 **Otras verificaciones:**

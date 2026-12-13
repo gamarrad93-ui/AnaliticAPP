@@ -9,15 +9,15 @@ Funciona en la computadora, en el proyector (botón **📽️ Modo proyector**) 
 
 | Pestaña | Qué hace |
 |---|---|
+| 🎯 **Estadística** | Media e IC, Q de Dixon, Grubbs, pruebas t (una muestra, dos muestras, apareada), prueba F, propagación de errores con cualquier fórmula, cifras significativas y tablas de valores críticos. |
 | 🧪 **Titulaciones** | Curvas ácido-base exactas (fuertes, débiles, polipróticos, mezclas). Puntos de equivalencia y semiequivalencia, 1ª derivada, pH a cualquier volumen, bandas de indicadores, "¿Qué indicador sirve?" y error de titulación. |
 | 📊 **Especies y buffers** | Diagrama de distribución (α y log C vs pH) con pKa editables. Diseñador de buffers: par conjugado óptimo, gramos/mL a pesar, capacidad buffer. |
-| 📈 **Calibración** | Cuatro modelos sobre los mismos datos (lineal, por el origen, cuadrático y cuadrático sin ordenada), con las cuatro ecuaciones juntas arriba, corrección por blanco opcional con sus gráficos, tabla comparativa con el mejor modelo, residuos agrupados, LOD/LOQ, desconocida con intervalo de confianza y adición estándar. Tabla tipo planilla, pegar desde Excel, exportar a PNG y CSV. |
+| 🔗 **Complejometrías y Argentometrías** | Curvas pM con α(Y⁴⁻) y NH₃ auxiliar, log K′ vs pH (pH mínimo). Argentometría (pAg/pX, mezclas de haluros), Mohr, Volhard y Fajans. |
 | ⚡ **Redox** | Curvas E vs V exactas (Fe²⁺/Ce⁴⁺, Fe²⁺/MnO₄⁻, Fe²⁺/Cr₂O₇²⁻, I₃⁻/S₂O₃²⁻ o cuplas a elección), potencial de equivalencia, indicadores redox con error, electrodo de referencia. |
-| 🔗 **EDTA y precipitación** | Curvas pM con α(Y⁴⁻) y NH₃ auxiliar, log K′ vs pH (pH mínimo). Argentometría (pAg/pX, mezclas de haluros), Mohr, Volhard y Fajans. |
 | 🧂 **Solubilidad** | Ksp, ion común (exacto), efecto del pH, "¿precipita?" al mezclar dos soluciones. |
-| 🔌 **Potenciometría** | Tabla del informe (Ḡ, 1ª y 2ª derivada) desde datos pegados de G y pH o mV; punto de equivalencia por máximo de la 1ª derivada y cero de la 2ª, con varios saltos; gráficos, CSV y XLSX. Calibración del pH-metro con pendiente de Nernst. Incertidumbre por propagación. |
 | ⚖️ **Gravimetría** | Masa molar con composición % (fórmulas con paréntesis, hidratos y cargas) y factor gravimétrico con a/b automáticos (o corregidos a mano), con tabla de factores clásicos. |
-| 🎯 **Estadística** | Media e IC, Q de Dixon, Grubbs, pruebas t (una muestra, dos muestras, apareada), prueba F, propagación de errores con cualquier fórmula, cifras significativas y tablas de valores críticos. |
+| 🔌 **Potenciometría** | Tabla del informe (Ḡ, 1ª y 2ª derivada) desde datos pegados de G y pH o mV; punto de equivalencia por máximo de la 1ª derivada y cero de la 2ª, con varios saltos; gráficos, CSV y XLSX. Calibración del pH-metro con pendiente de Nernst. Incertidumbre por propagación. |
+| 📈 **Calibración** | Cuatro modelos sobre los mismos datos (lineal, por el origen, cuadrático y cuadrático sin ordenada), con las cuatro ecuaciones juntas arriba, corrección por blanco opcional con sus gráficos, tabla comparativa con el mejor modelo, residuos agrupados, LOD/LOQ, desconocida con intervalo de confianza y adición estándar. Tabla tipo planilla, pegar desde Excel, exportar a PNG y CSV. |
 | ℹ️ **Acerca de** | Modelos, supuestos y bibliografía. |
 
 **Regla de oro:** ningún número lo inventa una IA. Todo sale de código determinístico y probado (ver [TESTS.md](TESTS.md)). Cada pestaña tiene un panel **"Ver procedimiento"** con las ecuaciones y los valores intermedios.

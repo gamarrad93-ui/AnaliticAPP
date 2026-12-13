@@ -15,15 +15,15 @@ const GravimetryTab = lazy(() => import('./ui/tabs/GravimetryTab'));
 const AboutTab = lazy(() => import('./ui/tabs/AboutTab'));
 
 const TABS = [
+  { id: 'estadistica', label: 'Estadística', icon: '🎯', C: StatsTab },
   { id: 'titulaciones', label: 'Titulaciones', icon: '🧪', C: TitrationTab },
   { id: 'especies', label: 'Especies y buffers', icon: '📊', C: SpeciesTab },
-  { id: 'calibracion', label: 'Calibración', icon: '📈', C: CalibrationTab },
-  { id: 'estadistica', label: 'Estadística', icon: '🎯', C: StatsTab },
+  { id: 'complejos', label: 'Complejometrías y Argentometrías', icon: '🔗', C: ComplexTab },
   { id: 'redox', label: 'Redox', icon: '⚡', C: RedoxTab },
-  { id: 'complejos', label: 'EDTA y precipitación', icon: '🔗', C: ComplexTab },
   { id: 'solubilidad', label: 'Solubilidad', icon: '🧂', C: SolubilityTab },
-  { id: 'potenciometria', label: 'Potenciometría', icon: '🔌', C: PotentiometryTab },
   { id: 'gravimetria', label: 'Gravimetría', icon: '⚖️', C: GravimetryTab },
+  { id: 'potenciometria', label: 'Potenciometría', icon: '🔌', C: PotentiometryTab },
+  { id: 'calibracion', label: 'Calibración', icon: '📈', C: CalibrationTab },
   { id: 'acerca', label: 'Acerca de', icon: 'ℹ️', C: AboutTab },
 ] as const;
 
